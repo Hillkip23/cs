@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATH 6203 · Hints</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f; --surface: #111118; --border: #1e1e2e;
+    --accent: #00e5a0; --accent2: #7c6af7; --accent3: #f7c948; --accent4: #f7a848;
+    --text: #e2e2f0; --muted: #6b6b8a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0;
+    background: rgba(10,10,15,0.96); backdrop-filter: blur(12px); z-index: 100;
+  }
+  .logo { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent3); letter-spacing: 0.15em; text-transform: uppercase; }
+  .sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); }
+
+  .main { max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  .section-head {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 6px 0 6px;
+    margin: 28px 0 12px; border-bottom: 1px solid var(--border);
+  }
+  .section-head.A { color: var(--accent); }
+  .section-head.B { color: var(--accent2); }
+  .section-head.C { color: var(--accent3); }
+  .section-head.D { color: var(--accent4); }
+
+  .hint-row {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 11px 14px; margin-bottom: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: border-color 0.15s;
+  }
+  .hint-row:hover { border-color: #2a2a3e; }
+
+  .num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    color: var(--muted); min-width: 22px; padding-top: 2px;
+    text-align: right; flex-shrink: 0;
+  }
+
+  .hint-body { flex: 1; }
+
+  .hint-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    letter-spacing: 0.1em; color: var(--accent3); text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .hint-text { font-size: 12.5px; line-height: 1.75; color: #c8c8e0; }
+  .hint-text strong { color: var(--text); font-weight: 500; }
+
+  .f {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    background: rgba(247,201,72,0.06); border-left: 2px solid var(--accent3);
+    padding: 7px 11px; margin: 6px 0; color: #e8d890; line-height: 1.85;
+  }
+
+  .src {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    color: var(--muted); text-align: right; min-width: 72px;
+    flex-shrink: 0; padding-top: 2px;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 12px 14px; }
+    .main { padding: 20px 10px 50px; }
+    .src { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MATH 6203 · Hints</div>
+  <div class="sub">38 questions · cheat sheet references</div>
+</header>
+
+<div class="main">
+
+<!-- ── SECTION A ─────────────────────────────────────────────── -->
+<div class="section-head A">A · True / False</div>
+
+<div class="hint-row">
+  <div class="num">1</div>
+  <div class="hint-body">
+    <div class="hint-label">Rights vs obligations</div>
+    <div class="hint-text">Long = right. Short = obligation. Ask: does a short call have an obligation to <em>buy</em> or to <em>sell</em>?
+      <div class="f">Short call: obligation to SELL at K if exercised<br>Long call: right to BUY at K</div>
+    </div>
+  </div>
+  <div class="src">Review A-1</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">2</div>
+  <div class="hint-body">
+    <div class="hint-label">Rights vs obligations</div>
+    <div class="hint-text">Short positions carry obligations only — no rights of any kind. The premium they received is compensation for taking on that obligation.
+      <div class="f">Short → obligation &nbsp;|&nbsp; Long → right<br>Short call seller is fully passive after collecting premium</div>
+    </div>
+  </div>
+  <div class="src">Review A-1</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">3</div>
+  <div class="hint-body">
+    <div class="hint-label">Conditional obligation</div>
+    <div class="hint-text">The obligation is conditional — it only materialises if the long exercises. Focus on the word <em>"may."</em>
+      <div class="f">European: exercise only at T, only if S_T &gt; K<br>"May have obligation" ✓ — conditional on S_T &gt; K</div>
+    </div>
+  </div>
+  <div class="src">Review A-1</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">4</div>
+  <div class="hint-body">
+    <div class="hint-label">Two errors to find</div>
+    <div class="hint-text">Check both: (1) right vs obligation, and (2) European vs American exercise timing.
+      <div class="f">European: exercise ONLY at T<br>American: exercise any t ∈ [0, T]</div>
+    </div>
+  </div>
+  <div class="src">Review A-1</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">5</div>
+  <div class="hint-body">
+    <div class="hint-label">Greek definitions</div>
+    <div class="hint-text">Know what each Greek measures first.
+      <div class="f">Δ = ∂f/∂S  → change in VALUE per $1 in S<br>Γ = ∂²f/∂S² = ∂Δ/∂S  → change in DELTA per $1 in S</div>
+    </div>
+  </div>
+  <div class="src">Review A-2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">6</div>
+  <div class="hint-body">
+    <div class="hint-label">Which Greek is bounded [0,1]?</div>
+    <div class="hint-text">Confusing delta and gamma bounds is the classic trap.
+      <div class="f">Δ_call = N(d₁) ∈ (0, 1)  ← bounded<br>Γ &gt; 0 for long options, but has NO upper bound</div>
+    </div>
+  </div>
+  <div class="src">Review A-2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">7</div>
+  <div class="hint-body">
+    <div class="hint-label">ATM delta approximation</div>
+    <div class="hint-text">What is d₁ approximately when S ≈ K?
+      <div class="f">d₁ = [ln(S/K) + (r+σ²/2)T] / σ√T<br>ATM: ln(S/K)≈0 → d₁ ≈ 0 for small T<br>N(0) = 0.5  →  Δ_call ≈ 0.5</div>
+    </div>
+  </div>
+  <div class="src">Review A-2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">8</div>
+  <div class="hint-body">
+    <div class="hint-label">Gamma sign for long options</div>
+    <div class="hint-text">Gamma sign follows the position direction (long vs short), not call vs put.
+      <div class="f">Long call: Γ &gt; 0 &nbsp;|&nbsp; Long put: Γ &gt; 0<br>Short call or put: Γ &lt; 0<br>Gamma = convexity of option value in S</div>
+    </div>
+  </div>
+  <div class="src">Review A-2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">9</div>
+  <div class="hint-body">
+    <div class="hint-label">Linear BM distribution</div>
+    <div class="hint-text">What distribution does S_T follow under generalized BM? What is its support?
+      <div class="f">S_T = S₀ + μT + σW_T ~ N(S₀+μT, σ√T)<br>Normal distribution: support = all of ℝ<br>P(S_T &lt; 0) = N(−(S₀+μT)/(σ√T)) &gt; 0 always</div>
+    </div>
+  </div>
+  <div class="src">HW3-5</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">10</div>
+  <div class="hint-body">
+    <div class="hint-label">BM axioms — verification template</div>
+    <div class="hint-text">Check all three axioms in order. Don't skip axiom 3.
+      <div class="f">(i)  X₀ = 0 ?<br>(ii) Var(X_t) = ρ²t + (1−ρ²)t = t ?  (cross-term=0, W⊥W̃)<br>(iii) Independent increments?</div>
+    </div>
+  </div>
+  <div class="src">HW3-4</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">11</div>
+  <div class="hint-body">
+    <div class="hint-label">Forward price vs forward value</div>
+    <div class="hint-text">These are two different things. One is a price set at inception; one is a mark-to-market value.
+      <div class="f">Forward PRICE: F₀ = S₀·e^{rT}  (makes φ₀ = 0)<br>Forward VALUE: φ_t = S_t − K·e^{−r(T−t)}<br>At inception K=F₀ → φ₀ = 0, not F₀</div>
+    </div>
+  </div>
+  <div class="src">HW2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">12</div>
+  <div class="hint-body">
+    <div class="hint-label">Greeks from put-call parity</div>
+    <div class="hint-text">Differentiate c − p = S − Ke<sup>−rT</sup> with respect to σ. The right-hand side has no σ.
+      <div class="f">∂(c−p)/∂σ = 0  =>  ν_call = ν_put<br>∂²(c−p)/∂S² = 0  =>  Γ_call = Γ_put</div>
+    </div>
+  </div>
+  <div class="src">HW2-12</div>
+</div>
+
+<!-- ── SECTION B ─────────────────────────────────────────────── -->
+<div class="section-head B">B · Numerical</div>
+
+<div class="hint-row">
+  <div class="num">13</div>
+  <div class="hint-body">
+    <div class="hint-label">BS d₁/d₂ · Position Greeks · Hedged P&L</div>
+    <div class="hint-text">Compute d₁ first, then scale to the position.
+      <div class="f">d₁ = [ln(S/K)+(r+σ²/2)T] / σ√T<br>Δ_call = N(d₁) &nbsp;|&nbsp; Γ ≈ N'(d₁)/(S·σ·√T)<br>Position Δ = N×Δ  (long N calls = +NΔ)<br>Delta hedge: SHORT N·Δ shares<br>Hedged P&L ≈ ½·(N·Γ)·(ΔS)²</div>
+    </div>
+  </div>
+  <div class="src">Review B</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">14</div>
+  <div class="hint-body">
+    <div class="hint-label">Generalized BM distribution</div>
+    <div class="hint-text">Plug directly into the marginal distribution formula. For part (c) minimise the z-score w.r.t. t.
+      <div class="f">X_t ~ N(X₀+at,  b√t)<br>P(X_t &lt; 0) = N(−(X₀+at)/(b√t))<br>Maximise P(negative): minimise (X₀+at)/(b√t), set d/dt = 0</div>
+    </div>
+  </div>
+  <div class="src">HW3-1</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">15</div>
+  <div class="hint-body">
+    <div class="hint-label">GBM one-step distribution</div>
+    <div class="hint-text">One trading day = 1/252 of a year.
+      <div class="f">E[S_{t+dt}] ≈ S_t · e^{μ·dt}<br>SD[S_{t+dt}] = S_t · σ · √dt<br>95% CI: mean ± 1.96 × SD</div>
+    </div>
+  </div>
+  <div class="src">HW3-2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">16</div>
+  <div class="hint-body">
+    <div class="hint-label">Binomial tree algorithm</div>
+    <div class="hint-text">Always compute q first. Check early exercise at each node for American.
+      <div class="f">q = (S₀·e^{rΔt} − S_d) / (S_u − S_d)<br>European: V = e^{−rΔt}[q·V_u + (1−q)·V_d]<br>American: V = max(rollback, intrinsic)</div>
+    </div>
+  </div>
+  <div class="src">HW2-4</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">17</div>
+  <div class="hint-body">
+    <div class="hint-label">Lognormal (BS) pricing</div>
+    <div class="hint-text">Use the forward F₀ = S₀e<sup>rT</sup> in d₁. Always verify with put-call parity at the end.
+      <div class="f">F₀ = S₀·e^{rT}<br>d₁ = [ln(F₀/K)+½σ²T] / σ√T,  d₂ = d₁−σ√T<br>c₀ = e^{−rT}[F₀N(d₁)−KN(d₂)]<br>Verify: c₀−p₀ = S₀−Ke^{−rT}</div>
+    </div>
+  </div>
+  <div class="src">HW2-6</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">18</div>
+  <div class="hint-body">
+    <div class="hint-label">Short position P&L · Break-even</div>
+    <div class="hint-text">Sign convention: short N calls flips all Greeks. Break-even is one implied daily move.
+      <div class="f">Pos Δ=−NΔ, Pos Γ=−NΓ, Pos Θ=+N|Θ|<br>Hedged P&L ≈ ½(PosΓ)(ΔS)² + (PosΘ)Δt<br>Break-even: |ΔS| = σS√Δt</div>
+    </div>
+  </div>
+  <div class="src">HW2-14</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">19</div>
+  <div class="hint-body">
+    <div class="hint-label">min payoff decomposition</div>
+    <div class="hint-text">Identify a, b from min(aR, b), then apply the identity. Here a=1.2, b=1.5 → K*=2375.
+      <div class="f">min(aR, b) = a·R − a·max(0, R−b/a)<br>           = a×forward − a×call(K*=(b/a)·S₀)</div>
+    </div>
+  </div>
+  <div class="src">HW2-3</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">20</div>
+  <div class="hint-body">
+    <div class="hint-label">ELN pricing — ZCB + call</div>
+    <div class="hint-text">Compute ZCB cost first. Remaining budget buys calls. Participation = budget / call cost.
+      <div class="f">ZCB = Notional × e^{−rT}<br>Budget = Notional − ZCB<br>Participation = Budget / Call_cost<br>Bank profit = Notional − ZCB − Partic.×Call</div>
+    </div>
+  </div>
+  <div class="src">HW2-13</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">21</div>
+  <div class="hint-body">
+    <div class="hint-label">ATM call proxy</div>
+    <div class="hint-text">One formula, plug and compute. T = 1 week = 1/52.
+      <div class="f">c₀ ≈ 0.4 × S₀ × σ × √T</div>
+    </div>
+  </div>
+  <div class="src">HW3-3d</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">22</div>
+  <div class="hint-body">
+    <div class="hint-label">Perpetuity · duration · convexity</div>
+    <div class="hint-text">Get yield from P=c/y first, then apply Taylor with Δy=+0.0025.
+      <div class="f">P = c/y<br>dP/dy = −c/y²  (first-order / duration)<br>d²P/dy² = 2c/y³  (convexity)<br>ΔP ≈ (−c/y²)Δy + (c/y³)(Δy)²</div>
+    </div>
+  </div>
+  <div class="src">HW1-6</div>
+</div>
+
+<!-- ── SECTION C ─────────────────────────────────────────────── -->
+<div class="section-head C">C · Derivations</div>
+
+<div class="hint-row">
+  <div class="num">23</div>
+  <div class="hint-body">
+    <div class="hint-label">Itô-Doeblin template · √X and 1/X</div>
+    <div class="hint-text">Write out f, f′, f″ for each function before applying the formula. Don't forget the ½b²f″ term.
+      <div class="f">dX=μX dt+σX dW  (a=μX, b=σX)<br>dY=[∂f/∂t + a·f' + ½b²·f'']dt + b·f' dW<br><br>Y=√X:  f'=½x^{−½},  f''=−¼x^{−3/2}<br>Z=1/X:  f'=−x^{−2},  f''=2x^{−3}</div>
+    </div>
+  </div>
+  <div class="src">Review C + HW3-8</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">24</div>
+  <div class="hint-body">
+    <div class="hint-label">Risk-neutral pricing · lognormal mean</div>
+    <div class="hint-text">Set μ=r, use the drift of Y_t=√X_t from Q23, then apply the lognormal mean formula.
+      <div class="f">D₀ = e^{−rT}·E^Q[D_T]<br>Y_t=√X_t: drift = ½r−σ²/8, vol = ½σ<br>E^Q[Y_T] = Y₀·e^{(½r−σ²/8)T}<br>D₀ = √X₀ · e^{−(r/2+σ²/8)T}</div>
+    </div>
+  </div>
+  <div class="src">Review C(b)</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">25</div>
+  <div class="hint-body">
+    <div class="hint-label">Complete-the-square identity</div>
+    <div class="hint-text">Verify part (a) by expanding the RHS. In part (b), use it to factor the integral.
+      <div class="f">Key identity:<br>x−(x−m)²/(2s²) = m+s²/2−(x−m−s²)²/(2s²)<br><br>Factor out e^{m+s²/2}; remaining integral is a<br>shifted normal pdf = 1</div>
+    </div>
+  </div>
+  <div class="src">HW2-10</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">26</div>
+  <div class="hint-body">
+    <div class="hint-label">Call delta = N(d₁) proof</div>
+    <div class="hint-text">You need the identity S₀N′(d₁)=Ke<sup>−rT</sup>N′(d₂) first so the middle terms cancel when differentiating.
+      <div class="f">∂c/∂S₀ = N(d₁) + S₀N'(d₁)·∂d₁/∂S₀ − Ke^{−rT}N'(d₂)·∂d₂/∂S₀<br>∂d₁/∂S₀ = ∂d₂/∂S₀ = 1/(S₀σ√T)<br>Middle terms cancel via the identity → = N(d₁)</div>
+    </div>
+  </div>
+  <div class="src">HW2-11</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">27</div>
+  <div class="hint-body">
+    <div class="hint-label">BS PDE rearranged for Θ</div>
+    <div class="hint-text">Start from the BS PDE and solve for Θ. The proxy drops the r̂(f−SΔ) term.
+      <div class="f">BS PDE: r̂f = Θ + r̂SΔ + ½σ²S²Γ<br>Exact: Θ = r̂(f−SΔ) − ½σ²S²Γ<br>r̂(f−SΔ) = dollar interest on hedge portfolio<br>Proxy exact ONLY when r̂ = 0</div>
+    </div>
+  </div>
+  <div class="src">HW3-10</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">28</div>
+  <div class="hint-body">
+    <div class="hint-label">Extended BS PDE · square-root diffusion</div>
+    <div class="hint-text">Follow the same three steps as standard BS PDE but note b=β√S so ½b²=½β²S (linear in S, not S²).
+      <div class="f">dS=αS dt+β√S dW  (a=αS, b=β√S)<br>Step 1: Itô on f(t,S) — ½b²=½β²S<br>Step 2: Hedge Π=f−ΔS (dW and αS cancel)<br>Step 3: No-arb dΠ=r(f−ΔS)dt</div>
+    </div>
+  </div>
+  <div class="src">HW3-11</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">29</div>
+  <div class="hint-body">
+    <div class="hint-label">Reflected BM · axiom 2 for t&gt;τ</div>
+    <div class="hint-text">The variance calculation for t>τ uses Cov(W_τ, W_t)=min(τ,t)=τ.
+      <div class="f">X_t=W_t (t≤τ),  X_t=2W_τ−W_t (t&gt;τ)<br>Var(2W_τ−W_t) = 4τ+t−4·Cov(W_τ,W_t)<br>Cov(W_τ,W_t) = min(τ,t) = τ  (since t&gt;τ)<br>= 4τ+t−4τ = t  ✓</div>
+    </div>
+  </div>
+  <div class="src">HW3-7</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">30</div>
+  <div class="hint-body">
+    <div class="hint-label">Breeden-Litzenberger · differentiate twice</div>
+    <div class="hint-text">Write c(K) as an expectation, differentiate w.r.t. K using Leibniz (boundary term vanishes).
+      <div class="f">c(K) = (1/(1+r))∫_K^∞(x−K)f(x)dx<br>c'(K): boundary term (K−K)f(K)=0<br>     = −(1/(1+r))·P(S_T&gt;K)<br>c''(K) = f(K)/(1+r)  =>  f(x)=(1+r)·c''(x)</div>
+    </div>
+  </div>
+  <div class="src">HW3-6</div>
+</div>
+
+<!-- ── SECTION D ─────────────────────────────────────────────── -->
+<div class="section-head D">D · Problems &amp; Proofs</div>
+
+<div class="hint-row">
+  <div class="num">31</div>
+  <div class="hint-body">
+    <div class="hint-label">Short call — three things to address</div>
+    <div class="hint-text">Structure your answer around right vs obligation, trigger condition, and European vs American.
+      <div class="f">Short call: obligation to SELL at K if exercised<br>Triggered: S_T &gt; K at expiry (European, only at T)<br>American: exercise any t ∈ [0,T]</div>
+    </div>
+  </div>
+  <div class="src">Review A-1</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">32</div>
+  <div class="hint-body">
+    <div class="hint-label">Linear BM can go negative · GBM fix</div>
+    <div class="hint-text">For part (a) write P(S_T&lt;0) explicitly using the normal CDF. For part (c) show exp(anything)&gt;0.
+      <div class="f">P(S_T&lt;0) = N(−(S₀+μT)/(σ√T)) &gt; 0 always<br>N(z) &gt; 0 for all finite z (full support on ℝ)<br><br>GBM: S_T=S₀exp{...} &gt; 0 always</div>
+    </div>
+  </div>
+  <div class="src">HW3-5</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">33</div>
+  <div class="hint-body">
+    <div class="hint-label">ATM proxy — three-step proof</div>
+    <div class="hint-text">Write c₀ as an expectation first, prove the E[max] result via u-substitution, then combine.
+      <div class="f">Step 1: c₀ = σS₀·E[max(0,W_T)] (driftless, r=0)<br>Step 2: E[max(0,X)] = s/√(2π)  for X~N(0,s)<br>  u=x²/2s²: ∫₀^∞e^{−u}du=1<br>Step 3: s=√T → c₀≈0.4·S₀·σ√T</div>
+    </div>
+  </div>
+  <div class="src">HW3-3</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">34</div>
+  <div class="hint-body">
+    <div class="hint-label">Five Greeks from one equation</div>
+    <div class="hint-text">Differentiate c−p=S−Ke<sup>−rT</sup> five times (w.r.t. S, S², σ, r, t). Never use the BS formula.
+      <div class="f">RHS = S−Ke^{−rT}<br>∂/∂S=1, ∂²/∂S²=0, ∂/∂σ=0<br>∂/∂r=KTe^{−rT}, ∂/∂t=−rKe^{−rT}</div>
+    </div>
+  </div>
+  <div class="src">HW2-12</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">35</div>
+  <div class="hint-body">
+    <div class="hint-label">Regression slope interpretation · VIX</div>
+    <div class="hint-text">Interpret a as "per unit change in X." Use ΔV=a×ΔX for prediction. Give one supporting and one contrary argument.
+      <div class="f">a = Cov(X,Y)/Var(X) = slope<br>Each 1% in X → a units in Y on average<br>Prediction: New VIX = old + a×(S&P return %)</div>
+    </div>
+  </div>
+  <div class="src">HW1-7</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">36</div>
+  <div class="hint-body">
+    <div class="hint-label">Butterfly payoff by region → convexity</div>
+    <div class="hint-text">Check the payoff in each of the four regions, then use no-arbitrage to conclude on option prices.
+      <div class="f">Π = max(0,S−K₁)−2max(0,S−K₂)+max(0,S−K₃)<br>Regions: S≤K₁→0; K₁&lt;S≤K₂→S−K₁; K₂&lt;S≤K₃→K₃−S; S&gt;K₃→0<br>All ≥ 0 → cost ≥ 0 → c(K₂)≤(c(K₁)+c(K₃))/2</div>
+    </div>
+  </div>
+  <div class="src">HW2-2</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">37</div>
+  <div class="hint-body">
+    <div class="hint-label">Delta-hedge break-even · short gamma intuition</div>
+    <div class="hint-text">Profit condition = realized vol < implied vol. Break-even move is exactly one implied daily sigma.
+      <div class="f">Profit: ½|PosΓ|(ΔS)² &lt; |PosΘ|·Δt<br>Break-even: |ΔS| = σS√Δt<br>= 0.25×30×√(1/252) ≈ $0.47/day</div>
+    </div>
+  </div>
+  <div class="src">HW2-14(e)</div>
+</div>
+
+<div class="hint-row">
+  <div class="num">38</div>
+  <div class="hint-body">
+    <div class="hint-label">Jensen + geometric mean ≤ arithmetic mean</div>
+    <div class="hint-text">Use f(x)=ln(1+x) which is concave. Write ln(1+R) as a weighted average, then apply Jensen.
+      <div class="f">f(x)=ln(1+x) is CONCAVE: f''=−1/(1+x)² &lt; 0<br>Jensen (concave): E[f(X)] ≤ f(E[X])<br>(1+R)^T=(1+r₁)^{t₁}·(1+r₂)^{t₂}<br>=> R ≤ (r₁t₁+r₂t₂)/T</div>
+    </div>
+  </div>
+  <div class="src">HW1-3</div>
+</div>
+
+</div>
+</body>
+</html>
